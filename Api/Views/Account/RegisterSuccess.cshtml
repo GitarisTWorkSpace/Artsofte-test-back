@@ -1,0 +1,11 @@
+@model Domain.Entities.User
+
+@{
+    ViewData["Title"] = "Регистрация завершена";
+}
+
+<h1>Регистрация завершена</h1>
+
+<p class="lead">Поздравляем @Model.FIO, вы стали пользователем системы !</p>
+
+<a asp-controller="Account" asp-action="Login" class="btn btn-primary">Перейти к авторизации</a>

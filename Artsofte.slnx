@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure.InMemory/Infrastructure.InMemory.csproj" />
+  <Project Path="Infrastructure.PostgreSQL/Infrastructure.PostgreSQL.csproj" />
+  <Project Path="Infrastructure.Redis/Infrastructure.Redis.csproj" />
+  <Project Path="Logic/Logic.csproj" />
+</Solution>

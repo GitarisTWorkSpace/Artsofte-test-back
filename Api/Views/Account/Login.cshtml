@@ -1,0 +1,28 @@
+@model LoginRequest
+
+@{
+    ViewData["Title"] = "Авторизация";
+}
+
+<h1>Авторизация</h1>
+
+<form asp-action="Login" method="post" class="mt-4" novalidate>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label">Номер телефона</label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">Пароль</label>
+        <input asp-for="Password" class="form-control" type="password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Войти</button>
+    <a asp-action="Register" class="btn btn-link">Регистрация</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

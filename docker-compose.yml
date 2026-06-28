@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: artsofte-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Storage__Provider: PostgreSQL
+      ConnectionStrings__PostgreSQL: Host=postgres;Port=5432;Database=artsofte;Username=artsofte;Password=artsofte
+      ConnectionStrings__Redis: redis:6379
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  postgres:
+    image: postgres:17
+    container_name: artsofte-postgres
+    environment:
+      POSTGRES_DB: artsofte
+      POSTGRES_USER: artsofte
+      POSTGRES_PASSWORD: artsofte
+    ports:
+      - "5432:5432"
+    volumes:
+      - artsofte-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artsofte -d artsofte"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: artsofte-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  artsofte-postgres-data:
